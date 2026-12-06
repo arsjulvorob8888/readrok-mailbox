@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: readrok-mailbox
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: READER_ANSWERS_WRITE_TOKEN
+        sync: false
+      - key: READER_ANSWERS_READ_TOKEN
+        sync: false
